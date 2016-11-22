@@ -94,3 +94,32 @@ Now for our last step, add one of the following lines inside of your if-statemen
 `client.SendMessage(e.Channel, "pong!");`
 
 Now if we start our bot, it should respond with `pong!` if you send `!ping`.
+
+### 2.B. Adding commands using the Command handler
+What we just did was writing a command using events. It's pretty cool, but there's an easier way.
+
+First off, add the following to your code, to enable the command handler.
+
+This to the top of your code:
+
+`using DSharpPlus.Commands;`
+
+And this right under your `DiscordClient client = new DiscordClient(){ ... };`:
+```cs
+client.UseCommands(new CommandConfig()
+{
+     Prefix = '!',
+     SelfBot = false
+});
+```
+
+This should enable the command handler. Now let's add a command. Add the following to your code:
+
+```cs
+client.AddCommand("test", async (x) =>
+{
+     await x.Message.Respond("boi");
+});
+```
+
+Now if you connect your bot again, you should be able to send `!pong`, making your bot respond with `ping!`
