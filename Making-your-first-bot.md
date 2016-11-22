@@ -61,7 +61,7 @@ public async Task Run(string[] args)
 
 This is the basic code you need to connect to Discord's servers.
 
-### 2.A. Adding events
+### 2.A Adding events
 
 Now we've succesfully connected to Discord's servers, but our bot doesn't do anything! Of course it doesn't, you will have to program it to respond to specific actions. These actions are called [events](https://msdn.microsoft.com/en-us/library/awbftdfh.aspx).
 
@@ -95,7 +95,7 @@ Now for our last step, add one of the following lines inside of your if-statemen
 
 Now if we start our bot, it should respond with `pong!` if you send `!ping`.
 
-### 2.B. Adding commands using the Command handler
+### 2.B Adding commands using the Command handler
 What we just did was writing a command using events. It's pretty cool, but there's an easier way.
 
 First off, add the following to your code, to enable the command handler.
