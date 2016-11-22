@@ -8,7 +8,5 @@ DSharp+ is a library wrapping the [Discord API](https://discordapp.com/developer
 Listed here are a couple of subjects that could help you on your way developing bots for Discord.
 
 ### Legacy:
----
 
 ### Rewrite:
----
