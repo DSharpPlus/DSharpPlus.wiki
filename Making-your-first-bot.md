@@ -1,5 +1,13 @@
 ## Making your first bot
 
+### 1.A Creating a bot
+To create a bot, go to [this](https://discordapp.com/developers/applications/me) page and click `new application`. For `App name`, enter your bot's username. For `App icon`, upload your bot's profile avatar. Now you will be redirected to a new page. Click the cool `Create Bot User` button you see at the right side of the page. Copy the `Token` and save it somewhere you can find it back, we need it later on. Copy the `Client ID`, and add your Client ID to this URL: 
+
+`https://discordapp.com/oauth2/authorize?client_id=YOURCLIENTIDHERE&scope=bot&permissions=0`
+
+Now on this page select your guild and make your bot join.
+
+### 1.B Connecting
 Let's start off by writing some basic code to connect your bot to Discord's servers.
 
 ```cs
@@ -34,7 +42,7 @@ public async Task Run(string[] args)
 
 `DiscordClient client = new DiscordClient(){ ... }`: Define a new DiscordClient.
 
-`Token = "YOUR TOKEN"`: This is where your token goes. Without this you wouldn't be able to make any api calls.
+`Token = "YOUR TOKEN"`: This is where your token goes. Copy the token you saved into this string.
 
 `TokenType = TokenType.Bot`: You will probably be developing on a Bot account, so your token type is a bot token.
 
@@ -52,3 +60,37 @@ public async Task Run(string[] args)
 
 
 This is the basic code you need to connect to Discord's servers.
+
+### 2.A. Adding events
+
+Now we've succesfully connected to Discord's servers, but our bot doesn't do anything! Of course it doesn't, you will have to program it to respond to specific actions. These actions are called [events](https://msdn.microsoft.com/en-us/library/awbftdfh.aspx).
+
+For this example, we will use the `MessageCreated` event, which gets triggered if a user creates a message.
+
+Now right under your `DiscordClient client = new DiscordClient(){ ... };` add the following:
+```cs
+client.MessageReceived += (sender, e) => {
+
+};
+```
+
+This is the `MessageReceived` event. The `e` are our event arguments. We need those. Just ignore the `sender`. Cool kids dont use that :^).
+
+Inside of our `MessageReceived` event we can do all kinds of cool stuff. For this example we'll just respond to a simple `!ping` command. Add the following code inside of your `MessageReceived` event.
+```cs
+if(e.Message.Content == "!ping"){
+
+}
+```
+
+This is our if-statement, checking whether the message we received is actually `!ping`.
+
+Now for our last step, add one of the following lines inside of your if-statement. They all send a message, but are just different methods to do so.
+
+`e.Message.Respond("pong!");`
+
+`e.Channel.SendMessage("pong!");`
+
+`client.SendMessage(e.Channel, "pong!");`
+
+Now if we start our bot, it should respond with `pong!` if you send `!ping`.
