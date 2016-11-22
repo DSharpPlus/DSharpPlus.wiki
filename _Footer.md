@@ -1,2 +1,0 @@
----
-DSharp+ Team
