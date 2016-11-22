@@ -46,7 +46,7 @@ public async Task Run(string[] args)
 
 `TokenType = TokenType.Bot`: You will probably be developing on a Bot account, so your token type is a bot token.
 
-`DiscordBranch = Branch.Stable`: We will be working on the Stable branch, to make use of all cool new stuff Discord adds, switch this to `Canary`.
+`DiscordBranch = Branch.Stable`: We will be working on the Stable branch, to make use of all cool new stuff Discord adds, switch this to `PTB` or `Canary`.
 
 `LogLevel = LogLevel.Debug`: This is the default log level for the DebugLogger.
 
