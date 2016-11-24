@@ -19,22 +19,32 @@ using System.Text;
 using System.Threading.Tasks;
 using DSharpPlus;
 
-static void Main(string[] args) => new Program().Run(args).GetAwaiter().GetResult();
-
-public async Task Run(string[] args)
+namespace YourNamespace
 {
-     DiscordClient client = new DiscordClient(new DiscordConfig()
-     {
-          Token = "YOUR TOKEN",
-          TokenType = TokenType.Bot,
-          DiscordBranch = Branch.Canary,
-          LogLevel = LogLevel.Debug,
-          UseInternalLogHandler = true,
-          AutoReconnect = true
-     });
+	
+	class Program
+	{
+		
+		static void Main(string[] args) => new Program().Run(args).GetAwaiter().GetResult();
 
-     await client.Connect();
-     Console.ReadLine();
+		public async Task Run(string[] args)
+		{
+			DiscordClient client = new DiscordClient(new DiscordConfig()
+			{
+				Token = "YOUR TOKEN",
+				TokenType = TokenType.Bot,
+				DiscordBranch = Branch.Canary,
+				LogLevel = LogLevel.Debug,
+				UseInternalLogHandler = true,
+				AutoReconnect = true
+			});
+		
+			await client.Connect();
+			Console.ReadLine();
+		}
+		
+	}
+	
 }
 ```
 
