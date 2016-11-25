@@ -126,9 +126,9 @@ client.UseCommands(new CommandConfig()
 This should enable the command handler. Now let's add a command. Add the following to your code:
 
 ```cs
-client.AddCommand("test", async (x) =>
+client.AddCommand("pong", async (x) =>
 {
-     await x.Message.Respond("boi");
+     await x.Message.Respond("ping!");
 });
 ```
 
