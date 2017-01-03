@@ -9,4 +9,4 @@ Listed here are a couple of subjects that could help you on your way developing 
 [DSharp+ Legacy Docs](http://dsharpplus.readthedocs.io/en/latest/)
 
 ### Rewrite:
-[Making your first bot](https://github.com/NaamloosDT/DSharpPlus/wiki/Making-your-first-bot-in-C#)
+[Making your first bot in C#](https://github.com/NaamloosDT/DSharpPlus/wiki/Making-your-first-bot-in-C%23)
