@@ -147,7 +147,7 @@ namespace DspBot
     {
         static void Main(string[] args)
         {
-            
+            Run().GetAwaiter().GetResult();
         }
 
         public static async Task Run()
@@ -197,4 +197,5 @@ namespace DspBot
         }
     }
 }
+
 ```
