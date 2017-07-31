@@ -1,0 +1,1 @@
+© 2017 by DSharpPlus development team
